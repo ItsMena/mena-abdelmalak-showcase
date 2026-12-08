@@ -270,7 +270,11 @@ export const hosting = {
   heading: 'I also run a small hospitality business',
   intro:
     "I host on Airbnb. It's the same job as shipping software: obsess over the user's experience, automate the boring parts, and treat every review as a bug report.",
-  listingUrl: null as string | null,
+  // Rename these to the listing titles (e.g. 'Cozy 2BR near NYC').
+  listings: [
+    { label: 'Listing 1', href: 'https://www.airbnb.com/rooms/1571969135893463370' },
+    { label: 'Listing 2', href: 'https://www.airbnb.com/rooms/1820370093098740376' },
+  ] as Link[],
   // Photos go in public/airbnb/, e.g. 'airbnb/living-room.jpg'
   photos: [null, null, null] as (string | null)[],
   stats: [

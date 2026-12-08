@@ -423,10 +423,14 @@ function Beyond() {
               ) : (
                 <Placeholder label="Guest review quote" hint="hosting.quote in content.ts" className="pf-ph-quote" />
               )}
-              {hosting.listingUrl && (
-                <a className="pf-btn" href={hosting.listingUrl} target="_blank" rel="noreferrer">
-                  View the listing ↗
-                </a>
+              {hosting.listings.length > 0 && (
+                <div className="pf-intro__ctas">
+                  {hosting.listings.map((l) => (
+                    <a key={l.href} className="pf-btn" href={l.href} target="_blank" rel="noreferrer">
+                      {l.label} on Airbnb ↗
+                    </a>
+                  ))}
+                </div>
               )}
             </div>
           </Reveal>
