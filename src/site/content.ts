@@ -36,9 +36,9 @@ export const profile = {
   focus: ['Full Stack', 'Platform', 'AI Agents'],
   location: 'Bayonne, NJ · NYC area',
   // Put your headshot at public/headshot.jpg, then set this to 'headshot.jpg'.
-  photo: null as string | null,
+  photo: 'headshot.jpg' as string | null,
   // Put a PDF at public/resume.pdf, then set this to 'resume.pdf'.
-  resume: null as string | null,
+  resume: 'Mena_Abdelmalak_Resume.pdf' as string | null,
   email: 'm3na.abdelmalak@gmail.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/ItsMena' },
