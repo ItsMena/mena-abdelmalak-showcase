@@ -876,3 +876,18 @@ a.pf-proj:hover {
     padding: 22px;
   }
 }
+
+.pf-proj__links {
+  margin-top: 16px;
+  display: flex;
+  gap: 14px;
+}
+.pf-proj__links a {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--pf-accent);
+  text-decoration: none;
+}
+.pf-proj__links a:hover {
+  text-decoration: underline;
+}

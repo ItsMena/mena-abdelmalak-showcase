@@ -12,6 +12,7 @@ export type Project = {
   status: 'live' | 'case-study' | 'coming-soon';
   href?: string;
   highlights?: string[];
+  links?: Link[];
 };
 
 export type Role = {
@@ -176,7 +177,16 @@ export const experience: Job[] = [
       {
         title: 'Volunteer Engineer',
         period: '2020 – Present',
-        groups: [{ label: 'Community', points: ['Built a QR transaction platform for 8,000+ attendees'] }],
+        groups: [
+          {
+            label: 'BCF festival platform',
+            points: [
+              'Built a QR transaction platform for 8,000+ attendees: wristband wallets, refunds, and cash + Square reconciliation',
+              'Built the admin dashboard organizers ran the festival from: live occupancy and sales vs. expenses by department',
+              'Shipped QRBands, the companion mobile app used to scan wristbands at stations',
+            ],
+          },
+        ],
       },
     ],
   },
@@ -216,12 +226,19 @@ export const projects: Project[] = [
   },
   {
     slug: 'qr-platform',
-    title: 'QR transaction platform',
-    tagline: 'Community software at event scale',
+    title: 'BCF: QR festival platform',
+    tagline: 'Cashless payments for an 8,000-person church festival',
     summary:
-      'A volunteer-built QR payments and transactions platform serving 8,000+ attendees at community events.',
+      'The payments and operations platform behind the St. Abanoub & St. Anthony festival (BCF). Guests loaded a QR wristband wallet once and paid with it everywhere. Organizers ran the event from an admin dashboard with live occupancy, cash and Square tender reconciliation, and sales vs. expenses for every department.',
     stack: ['Add stack'],
     status: 'case-study',
+    highlights: [
+      'QR wristband wallets: refundable balances, processed refunds, fees',
+      'Live occupancy: registered, on-campus, and off-campus guests',
+      'Sales by department & attraction: gate, food, rides, market, kids zone',
+      'QRBands companion mobile app for scanning at stations',
+    ],
+    links: [{ label: 'Website', href: 'https://bcf.saintabanoub.com/' }],
   },
   {
     slug: 'next',

@@ -324,6 +324,15 @@ function ProjectCard({ p }: { p: Project }) {
         ))}
       </div>
       {p.href && <div className="pf-proj__cta">Try it live →</div>}
+      {p.links && (
+        <div className="pf-proj__links">
+          {p.links.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
     </>
   );
   const cls = `pf-card pf-proj ${p.status === 'live' ? 'pf-proj--live' : ''} ${
