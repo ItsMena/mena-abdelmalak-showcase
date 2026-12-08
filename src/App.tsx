@@ -1,56 +1,37 @@
-import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from './store/store';
-import { dismissError, loadDepletions } from './store/depletionsSlice';
-import { DepletionsGrid } from './components/DepletionsGrid';
-import { CodePanel } from './components/CodePanel';
+import { useEffect, useState } from 'react';
+import Home from './site/Home';
+import DepletionsPage from './pages/DepletionsPage';
+
+const ROUTES: Record<string, () => JSX.Element> = {
+  '/projects/depletions-grid': DepletionsPage,
+};
+
+function readRoute() {
+  const hash = window.location.hash;
+  return hash.startsWith('#/') ? hash.slice(1) : '/';
+}
 
 export default function App() {
-  const dispatch = useAppDispatch();
-  const lastError = useAppSelector((s) => s.depletions.lastError);
+  const [route, setRoute] = useState(readRoute);
 
   useEffect(() => {
-    dispatch(loadDepletions());
-  }, [dispatch]);
+    const onHash = () => {
+      const next = readRoute();
+      setRoute((prev) => {
+        if (prev !== next) window.scrollTo(0, 0);
+        return next;
+      });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
-  return (
-    <div className="app">
-      <header className="hero">
-        <div className="hero__eyebrow">Frontend state-management showcase</div>
-        <h1 className="hero__title">Depletions Grid</h1>
-        <p className="hero__sub">
-          An editable distribution grid on Redux Toolkit. It fetches a payload, maps it
-          into the grid, and saves edits optimistically. The right panel shows the{' '}
-          <em>actual</em> API response and the code that turns it into what you see.
-        </p>
-      </header>
+  useEffect(() => {
+    if (route !== '/') return;
+    const id = window.location.hash.slice(1);
+    if (id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView();
+  }, [route]);
 
-      <main className="split">
-        <section className="split__demo">
-          <div className="panel-title">Live grid</div>
-          <DepletionsGrid />
-        </section>
-
-        <section className="split__code">
-          <div className="panel-title">API &amp; source</div>
-          <CodePanel />
-        </section>
-      </main>
-
-      {lastError && (
-        <div className="toast" role="alert">
-          <span>
-            <strong>Save failed.</strong> {lastError} — your numbers are kept and flagged
-            red. Just hit Save again.
-          </span>
-          <button className="toast__close" onClick={() => dispatch(dismissError())}>
-            Dismiss
-          </button>
-        </div>
-      )}
-
-      <footer className="foot">
-        Clean-room demo · synthetic data · React + Redux Toolkit + reselect + TypeScript
-      </footer>
-    </div>
-  );
+  const Page = ROUTES[route] ?? Home;
+  return <Page />;
 }
